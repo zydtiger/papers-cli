@@ -1,6 +1,6 @@
 [project]
 name = "papers-cli"
-version = "0.4.2"
+version = "0.4.3"
 description = "A local-first CLI for finding, downloading, and verifying research papers"
 readme = "README.md"
 license = "MIT"
@@ -8,7 +8,6 @@ requires-python = ">=3.12"
 dependencies = [
   "defusedxml>=0.7.1,<1",
   "httpx>=0.29.0,<1",
-  "platformdirs>=4.16.0,<5",
   "pypdf>=7.4.2,<8",
 ]
 

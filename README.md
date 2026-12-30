@@ -65,10 +65,10 @@ Removal deletes the selected paper's metadata, aliases, and every attached file 
 
 Incomplete downloads live in the disposable cache as `downloads/download-*.part`. After validation and `fsync`, Papers CLI atomically moves the part into the data directory's content-addressed object tree. This installation assumes the configured cache and data directories are on the same filesystem.
 
-Runtime paths:
+Runtime paths (macOS and Linux):
 
-- macOS data: `~/Library/Application Support/papers-cli`; cache: `~/Library/Caches/papers-cli`
-- Linux data: `${XDG_DATA_HOME:-~/.local/share}/papers-cli`; cache: `${XDG_CACHE_HOME:-~/.cache}/papers-cli`
+- Data: `${XDG_DATA_HOME:-~/.local/share}/papers-cli`
+- Cache: `${XDG_CACHE_HOME:-~/.cache}/papers-cli`
 
 For automation and tests, `PAPERS_CLI_DATA_DIR` and `PAPERS_CLI_CACHE_DIR` override these locations with absolute paths.
 

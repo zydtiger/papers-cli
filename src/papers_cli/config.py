@@ -4,9 +4,9 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from platformdirs import PlatformDirs
-
 from .errors import PapersError
+
+_APP_NAME = "papers-cli"
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,11 +38,19 @@ def _override(name: str) -> Path | None:
     return path
 
 
+def _xdg_dir(env_name: str, *fallback_parts: str) -> Path:
+    value = os.environ.get(env_name)
+    if value:
+        candidate = Path(value).expanduser()
+        if candidate.is_absolute():
+            return candidate / _APP_NAME
+    return Path.home().joinpath(*fallback_parts, _APP_NAME)
+
+
 def get_paths() -> AppPaths:
-    dirs = PlatformDirs("papers-cli", appauthor=False)
     return AppPaths(
-        data_dir=_override("PAPERS_CLI_DATA_DIR") or Path(dirs.user_data_dir),
-        cache_dir=_override("PAPERS_CLI_CACHE_DIR") or Path(dirs.user_cache_dir),
+        data_dir=_override("PAPERS_CLI_DATA_DIR") or _xdg_dir("XDG_DATA_HOME", ".local", "share"),
+        cache_dir=_override("PAPERS_CLI_CACHE_DIR") or _xdg_dir("XDG_CACHE_HOME", ".cache"),
     )
 
 
